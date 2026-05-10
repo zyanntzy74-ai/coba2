@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Personality Color</title>
+    <style>
+        /* Dasar Styling */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 1s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #333; }
+
+        input {
+            padding: 10px 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            width: 250px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: #555; }
+
+        /* Animasi Ombak untuk 'Tenang' */
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('https://i.imgur.com/G96HAp3.png'); /* Gambar pola ombak putih transparan */
+            background-size: 1000px 100px;
+            display: none;
+        }
+
+        .wave.active { display: block; animation: animateWave 4s linear infinite; }
+        .wave.wave2 { opacity: 0.5; bottom: 10px; animation: animateWave 3s linear infinite reverse; }
+
+        @keyframes animateWave {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1000px; }
+        }
+
+        /* Gaya Khusus Marah */
+        .marah-glow {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="wave1" class="wave"></div>
+    <div id="wave2" class="wave wave2"></div>
+
+    <div class="container" id="mainBox">
+        <h1>The Personality Color</h1>
+        <p>Bagaimana perasaanmu hari ini?</p>
+        <input type="text" id="userInput" placeholder="Ketik 'marah' atau 'tenang'..." autocomplete="off">
+    </div>
+
+    <script>
+        const input = document.getElementById('userInput');
+        const body = document.body;
+        const waves = document.querySelectorAll('.wave');
+        const box = document.getElementById('mainBox');
+
+        input.addEventListener('input', (e) => {
+            const rasa = e.target.value.toLowerCase().trim();
+
+            // Reset ke kondisi awal
+            body.style.backgroundColor = "#f0f2f5";
+            waves.forEach(w => w.classList.remove('active'));
+            box.classList.remove('marah-glow');
+
+            if (rasa === "marah") {
+                body.style.backgroundColor = "#d32f2f"; // Merah membara
+                box.classList.add('marah-glow');
+            } 
+            else if (rasa === "tenang") {
+                body.style.backgroundColor = "#0077be"; // Biru laut
+                waves.forEach(w => w.classList.add('active'));
+            }
+            // Kamu bisa menambah kondisi 'else if' lain di sini jika ingin warna lain!
+        });
+    </script>
+</body>
+</html>
